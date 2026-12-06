@@ -6,6 +6,6 @@
     }
   },
   "outputDirectory": "dist",
-  "installCommand": "pnpm install",
-  "buildCommand": "pnpm build:packages && pnpm build"
+  "installCommand": "bun install",
+  "buildCommand": "bun run build:packages && bun run build"
 }

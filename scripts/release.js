@@ -21,12 +21,12 @@ const PACKAGES_DIR = path.resolve(__dirname, "../packages");
  * Returns the arguments for the release script.
  *
  * Usage examples:
- * - pnpm release --help                          -> prints this help message
- * - pnpm release                                 -> publishes `@excalidraw` packages with "test" tag and "-[hash]" version suffix
- * - pnpm release --tag=test                      -> same as above
- * - pnpm release --tag=next                      -> publishes `@excalidraw` packages with "next" tag and version "-[hash]" suffix
- * - pnpm release --tag=next --non-interactive    -> skips interactive prompts (runs on CI/CD), otherwise same as above
- * - pnpm release --tag=latest --version=0.19.0   -> publishes `@excalidraw` packages with "latest" tag and version "0.19.0" & prepares changelog for the release
+ * - bun run release --help                          -> prints this help message
+ * - bun run release                                 -> publishes `@excalidraw` packages with "test" tag and "-[hash]" version suffix
+ * - bun run release --tag=test                      -> same as above
+ * - bun run release --tag=next                      -> publishes `@excalidraw` packages with "next" tag and version "-[hash]" suffix
+ * - bun run release --tag=next --non-interactive    -> skips interactive prompts (runs on CI/CD), otherwise same as above
+ * - bun run release --tag=latest --version=0.19.0   -> publishes `@excalidraw` packages with "latest" tag and version "0.19.0" & prepares changelog for the release
  *
  * @returns [tag, version, nonInteractive]
  */
@@ -43,11 +43,11 @@ const getArguments = () => {
   --non-interactive                              -> (optional) disables interactive prompts`);
 
       console.info(`\nUsage examples:
-  - pnpm release                                 -> publishes \`@excalidraw\` packages with "test" tag and "-[hash]" version suffix
-  - pnpm release --tag=test                      -> same as above
-  - pnpm release --tag=next                      -> publishes \`@excalidraw\` packages with "next" tag and version "-[hash]" suffix
-  - pnpm release --tag=next --non-interactive    -> skips interactive prompts (runs on CI/CD), otherwise same as above
-  - pnpm release --tag=latest --version=0.19.0   -> publishes \`@excalidraw\` packages with "latest" tag and version "0.19.0" & prepares changelog for the release`);
+  - bun run release                                 -> publishes \`@excalidraw\` packages with "test" tag and "-[hash]" version suffix
+  - bun run release --tag=test                      -> same as above
+  - bun run release --tag=next                      -> publishes \`@excalidraw\` packages with "next" tag and version "-[hash]" suffix
+  - bun run release --tag=next --non-interactive    -> skips interactive prompts (runs on CI/CD), otherwise same as above
+  - bun run release --tag=latest --version=0.19.0   -> publishes \`@excalidraw\` packages with "latest" tag and version "0.19.0" & prepares changelog for the release`);
 
       process.exit(0);
     }
@@ -115,7 +115,7 @@ const updatePackageJsons = (nextVersion) => {
     const pkg = require(getPackageJsonPath(packageName));
 
     // internal dependencies use the `workspace:*` protocol, which
-    // `pnpm publish` replaces with the version bumped here
+    // `bun publish` replaces with the version bumped here
     pkg.version = nextVersion;
 
     packageJsons.set(packageName, `${JSON.stringify(pkg, null, 2)}\n`);
@@ -166,15 +166,15 @@ const askToCommit = (tag, nextVersion) => {
 };
 
 const buildPackages = () => {
-  console.info("Running pnpm install...");
-  execSync(`pnpm install --frozen-lockfile`, { stdio: "inherit" });
+  console.info("Running bun install...");
+  execSync(`bun install --frozen-lockfile`, { stdio: "inherit" });
 
   console.info("Removing existing build artifacts...");
-  execSync(`pnpm rm:build`, { stdio: "inherit" });
+  execSync(`bun run rm:build`, { stdio: "inherit" });
 
   for (const packageName of PACKAGES) {
     console.info(`Building "@excalidraw/${packageName}"...`);
-    execSync(`pnpm run build:esm`, {
+    execSync(`bun run build:esm`, {
       cwd: path.resolve(PACKAGES_DIR, packageName),
       stdio: "inherit",
     });
@@ -207,9 +207,7 @@ const askToPublish = (tag, version) => {
 
 const publishPackages = (tag, version) => {
   for (const packageName of PACKAGES) {
-    // --no-git-checks: the version bumps above stay uncommitted for "test"
-    // and "next" releases, which pnpm's clean-tree check would reject
-    execSync(`pnpm publish --tag ${tag} --no-git-checks`, {
+    execSync(`bun publish --tag ${tag}`, {
       cwd: path.resolve(PACKAGES_DIR, packageName),
       stdio: "inherit",
     });

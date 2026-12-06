@@ -6,7 +6,7 @@
     }
   },
   "outputDirectory": "build",
-  "installCommand": "pnpm install",
+  "installCommand": "bun install",
   "redirects": [
     {
       "source": "/docs/introduction/development",

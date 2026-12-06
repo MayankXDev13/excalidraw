@@ -6,8 +6,8 @@
 !.prettierrc
 !excalidraw-app/
 !package.json
-!pnpm-lock.yaml
-!pnpm-workspace.yaml
+!bun.lock
+!bunfig.toml
 !public/
 !packages/
 !scripts/

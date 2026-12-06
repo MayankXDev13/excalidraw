@@ -4,7 +4,6 @@ FROM node:18-bullseye
 # need to install those utils.
 RUN apt update -y && apt install -y xdg-utils
 
-# pnpm is provided by corepack, at the version pinned by "packageManager" in
-# package.json
-ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-RUN corepack enable
+# bun is copied at the version pinned by "packageManager" in package.json
+COPY --from=oven/bun:1.4.0 /usr/local/bin/bun /usr/local/bin/bun
+RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx

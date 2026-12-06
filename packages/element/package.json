@@ -83,8 +83,8 @@
   "repository": "https://github.com/excalidraw/excalidraw",
   "scripts": {
     "gen:types": "rimraf types && tsc",
-    "build:esm": "rimraf dist && node ../../scripts/buildBase.js && pnpm gen:types",
-    "prepublishOnly": "node ../../scripts/ensure-pnpm-publish.js"
+    "build:esm": "rimraf dist && node ../../scripts/buildBase.js && bun run gen:types",
+    "prepublishOnly": "node ../../scripts/ensure-bun-publish.js"
   },
   "dependencies": {
     "@excalidraw/common": "workspace:*",

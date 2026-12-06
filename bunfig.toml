@@ -1,0 +1,10 @@
+[install]
+exact = true
+linker = "isolated"
+# hoist eslint/prettier plugins to root node_modules so eslint 7 can resolve them
+publicHoistPattern = ["*eslint*", "*prettier*"]
+# don't install package versions published less than 7 days ago (in seconds),
+# so a compromised release is likely caught and unpublished before it gets here
+minimumReleaseAge = 604800
+# our own packages, which we upgrade as soon as we publish them
+minimumReleaseAgeExcludes = ["@excalidraw/*"]

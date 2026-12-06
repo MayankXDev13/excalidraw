@@ -3,7 +3,7 @@
   "setupTasks": [
     {
       "name": "Install Dependencies",
-      "command": "pnpm install"
+      "command": "bun install"
     }
   ],
 
@@ -11,22 +11,22 @@
   "tasks": {
     "build": {
       "name": "Build",
-      "command": "pnpm build",
+      "command": "bun run build",
       "runAtStart": false
     },
     "fix": {
       "name": "Fix",
-      "command": "pnpm fix",
+      "command": "bun run fix",
       "runAtStart": false
     },
     "prettier": {
       "name": "Prettify",
-      "command": "pnpm prettier",
+      "command": "bun run prettier",
       "runAtStart": false
     },
     "start": {
       "name": "Start Excalidraw",
-      "command": "pnpm start",
+      "command": "bun run start",
       "runAtStart": true,
       "preview": {
         "port": 3000
@@ -34,14 +34,14 @@
     },
     "test": {
       "name": "Run Tests",
-      "command": "pnpm test",
+      "command": "bun run test",
       "runAtStart": false
     },
     "install-deps": {
       "name": "Install Dependencies",
-      "command": "pnpm install",
+      "command": "bun install",
       "restartOn": {
-        "files": ["pnpm-lock.yaml"],
+        "files": ["bun.lock"],
         "branch": false,
         "resume": false
       }

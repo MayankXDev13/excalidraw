@@ -7,7 +7,7 @@ These instructions will get you a copy of the project up and running on your loc
 ### Requirements
 
 - [Node.js](https://nodejs.org/en/)
-- [pnpm](https://pnpm.io/installation): run `corepack enable` (Corepack ships with Node.js) to use the version pinned in `package.json`
+- [Bun](https://bun.sh/docs/installation)
 - [Git](https://git-scm.com/downloads)
 
 ### Clone the repo
@@ -19,13 +19,13 @@ git clone https://github.com/excalidraw/excalidraw.git
 ### Install the dependencies
 
 ```bash
-pnpm install
+bun install
 ```
 
 ### Start the server
 
 ```bash
-pnpm start
+bun run start
 ```
 
 Now you can open [http://localhost:3000](http://localhost:3000) and start coding in your favorite code editor.
@@ -39,37 +39,37 @@ For collaboration, you will need to set up [collab server](https://github.com/ex
 ### Install the dependencies
 
 ```bash
-pnpm install
+bun install
 ```
 
 ### Run the project
 
 ```bash
-pnpm start
+bun run start
 ```
 
 ### Reformat all files with Prettier
 
 ```bash
-pnpm fix
+bun run fix
 ```
 
 ### Run tests
 
 ```bash
-pnpm test
+bun run test
 ```
 
 ### Update test snapshots
 
 ```bash
-pnpm test:update
+bun run test:update
 ```
 
 ### Test for formatting with Prettier
 
 ```bash
-pnpm test:code
+bun run test:code
 ```
 
 ### Docker Compose
